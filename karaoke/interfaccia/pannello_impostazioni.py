@@ -11,9 +11,9 @@ import customtkinter as ctk
 from karaoke import impostazioni
 from karaoke.audio.separazione_demucs import demucs_disponibile
 from karaoke.elaborazione import Opzioni, formatta_durata
-from karaoke.interfaccia.stile import (BORDO, ROSSO, ROSSO_HOVER, SFONDO_CARD, TESTO_TENUE,
-                                       VIOLA, VIOLA_HOVER, Card, bottone_neutro, cursore,
-                                       etichetta_tenue, font, scelta)
+from karaoke.interfaccia.stile import (BORDO, NEUTRO, ROSSO, ROSSO_HOVER, SFONDO_CARD,
+                                       TESTO_TENUE, VIOLA, VIOLA_HOVER, Card, bottone_neutro,
+                                       cursore, etichetta_tenue, font, scelta)
 from karaoke.interfaccia.testi import descrivi_semitoni
 
 
@@ -192,12 +192,15 @@ class PannelloImpostazioni(ctk.CTkScrollableFrame):
         if avanzamento is not None:
             self.barra.set(avanzamento)
 
-    def modalita_lavoro(self, attiva, testo_bottone="✕  Annulla"):
-        """Durante un lavoro il pulsante diventa rosso e serve ad annullare."""
+    def modalita_lavoro(self, attiva, testo_bottone="✕  Annulla", annullabile=True):
+        """Durante un'elaborazione il pulsante diventa rosso e serve ad annullare.
+        Un salvataggio non si può annullare: il pulsante resta grigio e non cliccabile."""
         self.occupato = attiva
-        if attiva:
-            self.bottone_elabora.configure(text=testo_bottone, fg_color=ROSSO,
+        if not attiva:
+            self.bottone_elabora.configure(text="▶  Elabora", state="normal", fg_color=VIOLA,
+                                           hover_color=VIOLA_HOVER)
+        elif annullabile:
+            self.bottone_elabora.configure(text=testo_bottone, state="normal", fg_color=ROSSO,
                                            hover_color=ROSSO_HOVER)
         else:
-            self.bottone_elabora.configure(text="▶  Elabora", fg_color=VIOLA,
-                                           hover_color=VIOLA_HOVER)
+            self.bottone_elabora.configure(text=testo_bottone, state="disabled", fg_color=NEUTRO)

@@ -107,7 +107,7 @@ finestra: manda messaggi in una coda (`"stato"`, `"fatto"`, `"salvato"`, `"annul
 | Percorso | Contenuto |
 |---|---|
 | `%LOCALAPPDATA%\KaraokeStudio\models\` | Modello MDX-Net (circa 65 MB), scaricato al primo uso |
-| `%USERPROFILE%\.cache\torch\hub\checkpoints\` | Modelli Demucs (circa 80 MB, più circa 320 MB per Demucs Pro), scaricati al primo uso |
+| `%USERPROFILE%\.cache\huggingface\hub\` | Modelli Demucs (circa 80 MB, più circa 320 MB per Demucs Pro), scaricati al primo uso |
 | `%LOCALAPPDATA%\KaraokeStudio\venv\` | Ambiente Python, solo se usi `Avvia Karaoke Studio.bat` |
 
 ## 5. Librerie usate

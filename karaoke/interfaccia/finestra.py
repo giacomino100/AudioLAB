@@ -163,7 +163,8 @@ class Finestra(*_ClassiBase):
             initialfile=nome, defaultextension="." + estensione, filetypes=filtro)
         if percorso:
             self.risultato.lettore.ferma()
-            self._in_background(self._salva, (tipo, percorso), testo_bottone="▶  Elabora")
+            self._in_background(self._salva, (tipo, percorso),
+                                testo_bottone="Salvataggio in corso…", annullabile=False)
 
     def _salva(self, richiesta):
         """Gira nel thread: salva la traccia così come la si sente (con l'equalizzatore)."""
@@ -187,9 +188,9 @@ class Finestra(*_ClassiBase):
             subprocess.Popen(["explorer", os.path.normpath(cartella)])
 
     # ------------------------------------------------------------ lavori in background
-    def _in_background(self, funzione, argomento, testo_bottone):
+    def _in_background(self, funzione, argomento, testo_bottone, annullabile=True):
         self.annulla = False
-        self.impostazioni.modalita_lavoro(True, testo_bottone)
+        self.impostazioni.modalita_lavoro(True, testo_bottone, annullabile)
         self.risultato.abilita_salvataggio(False)
         self.lavoro = threading.Thread(target=funzione, args=(argomento,), daemon=True)
         self.lavoro.start()
