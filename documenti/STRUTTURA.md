@@ -11,20 +11,20 @@ Scritto in Python, distribuito come `.exe` creato con PyInstaller.
 
 ---
 
-## 1. Cartelle sul Desktop
+## 1. Dove sta ogni cosa
 
-```
-Desktop\Karaoke Studio\
-├── Karaoke Studio\            ← il PROGRAMMA PRONTO: avvia "Karaoke Studio.exe"
-├── Karaoke Studio.zip         ← lo stesso programma compresso, da dare ad altri
-├── sorgente\                  ← il CODICE (vedi sotto)
-└── backup\                    ← copie del codice prima delle modifiche importanti
-```
+Come nei normali programmi Windows, progetto, programma installato e dati sono separati:
+
+| Cosa | Dove |
+|---|---|
+| **Progetto** (questa cartella) | `%USERPROFILE%\Progetti\Karaoke Studio\` |
+| **Programma installato** | `%LOCALAPPDATA%\Programs\Karaoke Studio\`, con i collegamenti nel menu Start e sul desktop |
+| **Modelli scaricati** | vedi §4 |
 
 ## 2. Il codice: un file per ogni compito
 
 ```
-sorgente\
+Karaoke Studio\
 ├── karaoke_studio.py              avvio: apre la finestra (o l'autotest)
 ├── karaoke\
 │   ├── impostazioni.py            ★ TUTTI i valori regolabili, in un posto solo
@@ -53,10 +53,23 @@ sorgente\
 │   ├── test_qualita.py            ★ controlla che il suono non sia cambiato
 │   └── dati\                      estratto di prova e suono di riferimento approvato
 │
+├── risorse\
+│   └── icona.ico                  icona dell'app
+├── documenti\
+│   └── STRUTTURA.md               questo documento
+├── strumenti\
+│   ├── crea_programma.bat         ★ crea il programma e l'installer (vedi §7)
+│   ├── karaoke_studio.spec        ricetta dell'.exe (PyInstaller)
+│   ├── installer.iss              ricetta dell'installer (Inno Setup)
+│   └── prepara_ambiente.bat       installa le librerie Python in .venv
+│
 ├── requirements.txt               librerie Python necessarie
-├── icona.ico                      icona dell'app
 ├── Avvia Karaoke Studio.bat       avvio dal codice, senza .exe (installa tutto la 1ª volta)
-└── STRUTTURA.md                   questo documento
+│
+│   Solo sul PC, non su GitHub:
+├── .venv\                         ambiente Python con le librerie
+├── build\, dist\                  file di lavoro e programma creati da crea_programma.bat
+└── archivio\                      vecchie copie del codice e audio di prova
 ```
 
 **Da dove cominciare a leggere:** `impostazioni.py` → `elaborazione.py` → i file in `audio\`.
@@ -108,7 +121,6 @@ finestra: manda messaggi in una coda (`"stato"`, `"fatto"`, `"salvato"`, `"annul
 |---|---|
 | `%LOCALAPPDATA%\KaraokeStudio\models\` | Modello MDX-Net (circa 65 MB), scaricato al primo uso |
 | `%USERPROFILE%\.cache\huggingface\hub\` | Modelli Demucs (circa 80 MB, più circa 320 MB per Demucs Pro), scaricati al primo uso |
-| `%LOCALAPPDATA%\KaraokeStudio\venv\` | Ambiente Python, solo se usi `Avvia Karaoke Studio.bat` |
 
 ## 5. Librerie usate
 
@@ -124,10 +136,10 @@ finestra: manda messaggi in una coda (`"stato"`, `"fatto"`, `"salvato"`, `"annul
 
 ## 6. Test
 
-Dalla cartella `sorgente`, con l'ambiente Python installato:
+Dalla cartella del progetto, con l'ambiente Python installato:
 
 ```bat
-"%LOCALAPPDATA%\KaraokeStudio\venv\Scripts\python.exe" test\test_qualita.py
+.venv\Scripts\python.exe test\test_qualita.py
 ```
 
 - Elabora 15 secondi di prova con le impostazioni predefinite, più un caso di controllo
@@ -143,23 +155,20 @@ L'**autotest** prova invece tutta l'app (finestra, motori, equalizzatore, salvat
 > Nota: `test\dati\estratto.flac` sono 15 secondi di un Inno ACR, usati solo per il test:
 > non includere la cartella `test\dati` se condividi il codice pubblicamente.
 
-## 7. Come rigenerare il programma `.exe`
+## 7. Come creare il programma e l'installer
 
-Dalla cartella `sorgente`:
+1. Aggiorna il numero di versione in `karaoke\__init__.py` (`VERSIONE`).
+2. Lancia il test di qualità (§6).
+3. Doppio clic su `strumenti\crea_programma.bat`: in circa 5 minuti crea nella cartella `dist\`
+   - `Karaoke Studio\` – il programma pronto;
+   - `KaraokeStudio-Setup-<versione>.exe` – l'installer da dare agli altri
+     (serve [Inno Setup 6](https://jrsoftware.org/isinfo.php), gratuito).
+4. Lancia l'autotest sul programma creato (§6), poi installa.
 
-```bat
-"%LOCALAPPDATA%\KaraokeStudio\venv\Scripts\python.exe" -m pip install pyinstaller
-"%LOCALAPPDATA%\KaraokeStudio\venv\Scripts\python.exe" -m PyInstaller --noconfirm --windowed ^
-  --name "Karaoke Studio" --icon icona.ico --add-data "icona.ico;." ^
-  --collect-all customtkinter --collect-all demucs --collect-all sounddevice ^
-  --collect-all _sounddevice_data --collect-all pedalboard --collect-all onnxruntime ^
-  --collect-all imageio_ffmpeg --collect-all tkinterdnd2 --collect-submodules julius ^
-  --collect-submodules karaoke ^
-  --copy-metadata demucs --copy-metadata torch --copy-metadata tqdm ^
-  --copy-metadata huggingface_hub --copy-metadata imageio_ffmpeg karaoke_studio.py
-```
-
-Il programma esce in `dist\Karaoke Studio\`. Prima di distribuirlo: test di qualità e autotest.
+L'installer lavora solo per l'utente attuale, quindi non chiede la password di amministratore.
+Installare una versione nuova sostituisce la precedente. Si disinstalla da
+Impostazioni → App → App installate; i modelli Demucs restano, perché sono in una cartella
+condivisa con altri programmi.
 
 ## 8. Cose da sapere
 

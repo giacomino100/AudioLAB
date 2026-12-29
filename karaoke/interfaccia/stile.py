@@ -32,9 +32,9 @@ def colore(c):
 
 
 def risorsa(nome):
-    """Percorso di un file incluso nell'app (es. l'icona), sia da codice sia nell'.exe."""
-    cartella_sorgente = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    return os.path.join(getattr(sys, "_MEIPASS", cartella_sorgente), nome)
+    """Percorso di un file della cartella risorse/ (es. l'icona), sia da codice sia nell'.exe."""
+    cartella_progetto = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    return os.path.join(getattr(sys, "_MEIPASS", cartella_progetto), "risorse", nome)
 
 
 def font(dimensione=13, grassetto=False):

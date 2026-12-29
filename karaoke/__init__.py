@@ -12,3 +12,6 @@ interfaccia/        la finestra e i suoi pannelli (usano audio/ tramite elaboraz
 Convenzione usata ovunque: un audio è un array numpy di forma (2, campioni),
 stereo, 44 100 campioni al secondo, valori float32 tra -1 e 1.
 """
+
+# Numero di versione: finisce nell'.exe e nel nome dell'installer
+VERSIONE = "1.1.0"

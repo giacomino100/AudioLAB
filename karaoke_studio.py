@@ -3,7 +3,7 @@
     python karaoke_studio.py                       apre l'app
     python karaoke_studio.py --autotest <cartella> prova automatica (vedi karaoke/autotest.py)
 
-Il codice vero e proprio è nella cartella karaoke/ (vedi STRUTTURA.md).
+Il codice vero e proprio è nella cartella karaoke/ (vedi documenti/STRUTTURA.md).
 """
 
 import os

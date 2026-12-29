@@ -16,13 +16,18 @@ equalizzatore automatico**.
 ## Avvio dal codice
 
 Serve Python 3.12. Doppio clic su `Avvia Karaoke Studio.bat`: la prima volta crea l'ambiente
-in `%LOCALAPPDATA%\KaraokeStudio\venv` e installa le librerie (circa 1 GB per PyTorch).
+nella cartella `.venv` e installa le librerie (circa 1 GB per PyTorch).
+
+## Creare il programma e l'installer
+
+Doppio clic su `strumenti/crea_programma.bat`: il risultato è nella cartella `dist/`.
+Per l'installer serve [Inno Setup 6](https://jrsoftware.org/isinfo.php).
 
 ## Struttura
 
 Il codice è nel pacchetto `karaoke/`: `impostazioni.py` raccoglie i valori regolabili,
 `elaborazione.py` contiene la sequenza dei passaggi, `audio/` le lavorazioni del suono,
-`interfaccia/` la finestra. Dettagli, test e come creare l'`.exe`: **[STRUTTURA.md](STRUTTURA.md)**.
+`interfaccia/` la finestra. Dettagli, test e come creare l'`.exe`: **[STRUTTURA.md](documenti/STRUTTURA.md)**.
 
 ## Test di qualità
 

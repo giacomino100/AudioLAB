@@ -4,10 +4,12 @@ __pycache__/
 venv/
 .venv/
 
-# PyInstaller
+# Programma e installer generati da strumenti/crea_programma.bat
 build/
 dist/
-*.spec
+
+# Vecchie copie e audio di prova: restano solo sul PC
+archivio/
 
 # Audio di prova del test di qualità: è un estratto di una canzone protetta da copyright
 # (e il suono di riferimento ne deriva). Resta solo sul PC, non va pubblicato.
